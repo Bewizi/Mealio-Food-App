@@ -15,6 +15,7 @@ struct LoginScreen: View {
     @State private var errorMessage: String?
     @State private var passwordMessage: String?
     
+    @State private var showLoginScreen = false
     var body: some View {
         ZStack{
             Color("primary")
@@ -57,7 +58,7 @@ struct LoginScreen: View {
                         .padding(.bottom, 20)
                         
                         Button{
-                            
+                            showLoginScreen = true
                         }label: {
                             AppText(title: "Login", fontSize: 16,  textColor: Color("white"), custom: "Roboto-SemiBold",)
                         }
@@ -65,6 +66,10 @@ struct LoginScreen: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                         .background(Color("success"))
                         .clipShape(RoundedRectangle(cornerRadius: 42))
+                        .navigationDestination(isPresented: $showLoginScreen) {
+                            HomeScreen()
+                                .navigationBarBackButtonHidden()
+                        }
                     }
                     .padding(.bottom, 20)
                     

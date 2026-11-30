@@ -14,13 +14,18 @@ struct PopularMeals: View {
             ScrollView(.horizontal, showsIndicators: false){
                 HStack(spacing: 30){
                     VStack(alignment: .leading, spacing: 10){
-                        ZStack {
-                            Image("fish-chips")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 300)
-                                .overlay(alignment: .topTrailing){
-                                    
+                        NavigationLink{
+                            ProductDetails()
+                                .navigationBarBackButtonHidden()
+                        }
+                        label:{
+                            ZStack {
+                                Image("fish-chips")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 300)
+                                    .overlay(alignment: .topTrailing){
+                                        
                                         Image("hugeicons_favourite")
                                             .resizable()
                                             .scaledToFit()
@@ -32,9 +37,10 @@ struct PopularMeals: View {
                                             .frame(width: 60, height: 60)
                                             .padding(.top, 8)
                                             .padding(.trailing, 4)
-                                }
+                                    }
+                            }
+                            .padding(.bottom, 10)
                         }
-                        .padding(.bottom, 10)
                         
                         VStack{
                             HStack{
