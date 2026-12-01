@@ -1,8 +1,8 @@
 //
-//  ExploreScreen.swift
+//  MealsView.swift
 //  Mealio Food App
 //
-//  Created by Toluwalase on 24/11/2026.
+//  Created by Toluwalase on 01/12/2026.
 //
 
 import SwiftUI
@@ -52,65 +52,27 @@ let products = [
     ),
 ]
 
-struct ExploreScreen: View {
+struct MealsView: View {
     @State private var selectedCategory = "For You"
     var body: some View {
-        VStack(alignment: .leading){
-            HStack{
-                AppText(title: "Explore", fontSize: 20, textColor: .black, custom: "Roboto-Bold")
-                
-                Spacer()
-                
-                HStack(spacing: 29){
-                    Image(systemName: "magnifyingglass")
-                        .resizable()
-                        .scaledToFit()
-                        .padding()
-                        .frame(width: 48, height: 48)
-                        .overlay(
-                            Circle()
-                                .fill(Color("grey")).opacity(0.1)
-                        )
-                    
-                    Image(systemName: "heart")
-                        .resizable()
-                        .scaledToFit()
-                        .padding()
-                        .frame(width: 48, height: 48)
-                        .overlay(
-                            Circle()
-                                .fill(Color("grey")).opacity(0.1)
-                        )
-                }
+        ScrollView(.horizontal, showsIndicators: false){
+            HStack(spacing: 23){
+                SelectedDropDown(selectedCategory: "For You")
+                SelectedDropDown(selectedCategory: "All cuisine")
+                SelectedDropDown(selectedCategory: "All Prices")
+                SelectedDropDown(selectedCategory: "All Ratings")
             }
-            .padding(.bottom, 20)
-            
-            HStack(spacing: 21){
-                AppText(title:"Meals", fontSize: 15, textColor: .black, custom: "Roboto-Medium" )
-                AppText(title:"Restaurant", fontSize: 15, textColor: .grey, custom: "Roboto-Regular" )
-            }
-            .padding(.bottom, 17)
-            
-            ScrollView(.horizontal, showsIndicators: false){
-                HStack(spacing: 23){
-                    SelectedDropDown(selectedCategory: "For You")
-                    SelectedDropDown(selectedCategory: "All cuisine")
-                    SelectedDropDown(selectedCategory: "All Prices")
-                    SelectedDropDown(selectedCategory: "All Ratings")
-                }
-            }
-            .padding(.bottom, 30)
-            
-            
-            ScrollView(showsIndicators: false) {
-                LazyVStack(spacing: 24) {
-                    ForEach(products) { product in
-                        ExploreProdCard(product: product)
-                    }
+        }
+        .padding(.bottom, 30)
+        
+        
+        ScrollView(showsIndicators: false) {
+            LazyVStack(spacing: 24) {
+                ForEach(products) { product in
+                    ExploreProdCard(product: product)
                 }
             }
         }
-        .padding(.horizontal, 20)
     }
 }
 
@@ -215,10 +177,6 @@ struct ExploreProdCard: View {
     }
 }
 
-//#Preview {
-//    ExploreProdCard()
-//}
-
 #Preview {
-    ExploreScreen()
+    MealsView()
 }
