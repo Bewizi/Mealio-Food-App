@@ -67,7 +67,7 @@ struct LoginScreen: View {
                         .background(Color("success"))
                         .clipShape(RoundedRectangle(cornerRadius: 42))
                         .navigationDestination(isPresented: $showLoginScreen) {
-                            HomeScreen()
+                            NavigationBar()
                                 .navigationBarBackButtonHidden()
                         }
                     }

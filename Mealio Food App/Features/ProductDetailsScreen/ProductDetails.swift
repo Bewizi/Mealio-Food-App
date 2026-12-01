@@ -165,13 +165,11 @@ struct ProductDetails: View {
             .padding(.bottom, 40)
             
             HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Total")
-                        .foregroundStyle(.gray)
+                VStack(alignment: .leading, spacing: 6) {
+                    AppText(title:"Total", fontSize: 15, textColor: .grey, custom: "Roboto-Regular")
 
-                    Text("$250")
-                        .font(.title)
-                        .bold()
+                    AppText(title:"$250",fontSize: 24, textColor: .black, custom: "Roboto-Medium")
+                    
                 }
 
                 Spacer()
@@ -179,9 +177,7 @@ struct ProductDetails: View {
                 Button {
                     // Add cart action here
                 } label: {
-                    Text("Add to Cart")
-                        .foregroundStyle(.white)
-                        .bold()
+                    AppText(title:"Add to Cart",fontSize: 16, textColor: .white, custom: "Roboto-Bold")
                         .frame(width: 220, height: 64)
                         .background(Color("primary"))
                         .clipShape(Capsule())
