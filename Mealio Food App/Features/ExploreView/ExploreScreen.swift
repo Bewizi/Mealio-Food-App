@@ -61,6 +61,7 @@ struct ExploreScreen: View {
             .padding(.top, 28)
         }
         .padding(.horizontal, 20)
+        .background(Color("white"))
     }
     
     

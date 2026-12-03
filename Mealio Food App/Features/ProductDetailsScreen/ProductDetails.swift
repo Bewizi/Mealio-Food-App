@@ -185,6 +185,7 @@ struct ProductDetails: View {
             }
         }
         .padding(.horizontal, 20)
+        .background(Color("white"))
     }
 }
 
