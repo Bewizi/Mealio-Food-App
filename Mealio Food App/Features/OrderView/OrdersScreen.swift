@@ -14,24 +14,47 @@ enum ActivityTab{
 }
 
 struct OrdersScreen: View {
+    @State private var filterPill = "Date"
     @State private var selectedTab: ActivityTab = .all
+    @State private var orders:[Order] = [
+        Order(status: .delivered),
+        Order(status: .shipped),
+        Order(status: .failed),
+        Order(status: .delivered),
+        Order(status: .shipped),
+        Order(status: .failed),
+        Order(status: .delivered),
+        Order(status: .shipped),
+        Order(status: .failed),
+    ]
     var body: some View {
         VStack{
             header
             
             tabSelector
+                .padding(.bottom,15)
             
-            VStack( spacing: -35){
-                Image("emptyOrder")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 116, alignment: .center)
-                   
-                VStack(spacing: 8){
-                    AppText(title: "No Orders", fontSize: 20, textColor: .black, custom: "Roboto-Bold")
-                    AppText(title: "You haven’t placed any orders yet", fontSize: 14, textColor: .grey, custom: "Roboto-Regular")
+            ScrollView(.horizontal, showsIndicators: false){
+                HStack(spacing: 23){
+                    DropdownFilterPill(filterPill: "Date")
+                    DropdownFilterPill(filterPill: "Status")
                 }
             }
+            .padding(.bottom, 30)
+            
+            if visibleOrders.isEmpty{
+                EmptyOrdersView()
+            }else{
+                ScrollView{
+                    LazyVStack(spacing: 16){
+                        ForEach(visibleOrders.indices, id: \.self) { index in
+                            OrderCard(order: visibleOrders[index])
+                        }
+                    }
+                }
+            }
+            
+            
             
             Spacer()
             
@@ -102,6 +125,46 @@ struct OrdersScreen: View {
             }
             
             Spacer()
+        }
+    }
+    
+    private var visibleOrders:[Order]{
+        switch selectedTab {
+        case .all:
+            return orders
+        case .ongoing:
+            return orders.filter{$0.status.isOngoing}
+        case .completed:
+            return orders.filter{$0.status.isCompleted}
+        }
+    }
+}
+
+struct DropdownFilterPill: View {
+    let filterPill: String
+    var body: some View {
+        Menu{
+            Button("For You"){
+                filterPill
+            }
+        }label: {
+            HStack(spacing: 12) {
+                AppText(title:filterPill, fontSize: 12, textColor: .black, custom: "Roboto-Bold" )
+                
+                
+                Image(systemName: "chevron.down")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(.black)
+                    .frame(width: 14, height: 14)
+                
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 38)
+            .overlay(
+                Capsule()
+                    .stroke(Color.black, lineWidth: 1.5)
+            )
         }
     }
 }
