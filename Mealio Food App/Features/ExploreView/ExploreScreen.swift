@@ -7,9 +7,14 @@
 
 import SwiftUI
 
+enum ExploreTab{
+    case meals
+    case restaurant
+}
 
 struct ExploreScreen: View {
     @State private var selectedCategory = "For You"
+    @State private var selectedTab: ExploreTab = .meals
     var body: some View {
         VStack(alignment: .leading){
             HStack{
@@ -41,17 +46,42 @@ struct ExploreScreen: View {
             }
             .padding(.bottom, 20)
             
-            HStack(spacing: 21){
-                AppText(title:"Meals", fontSize: 15, textColor: .black, custom: "Roboto-Medium" )
-                AppText(title:"Restaurant", fontSize: 15, textColor: .grey, custom: "Roboto-Regular" )
+            
+            tabSelector
+            
+            Group {
+                switch selectedTab {
+                case .meals:
+                    MealsView()
+                    
+                case .restaurant:
+                    RestaurantView()
+                }
             }
-            .padding(.bottom, 17)
-            
-            
-            
-         MealsView()
+            .padding(.top, 28)
         }
         .padding(.horizontal, 20)
+    }
+    
+    
+    private var tabSelector: some View{
+        HStack(spacing: 18) {
+            ExploreTabButton(
+                title: "Meals",
+                isSelected: selectedTab == .meals
+            ) {
+                selectedTab = .meals
+            }
+            
+            ExploreTabButton(
+                title: "Restaurant",
+                isSelected: selectedTab == .restaurant
+            ) {
+                selectedTab = .restaurant
+            }
+            
+            Spacer()
+        }
     }
 }
 

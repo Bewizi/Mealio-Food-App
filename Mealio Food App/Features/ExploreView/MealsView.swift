@@ -7,45 +7,45 @@
 
 import SwiftUI
 
-struct Product: Identifiable{
+struct Meal: Identifiable{
     let id = UUID()
-      let name: String
-      let imageName: String
-      let price: String
+    let name: String
+    let imageName: String
+    let price: String
 }
 
 let products = [
-    Product(
+    Meal(
         name: "Fish and Chips",
         imageName: "fish-chips",
         price: "$100.00",
     ),
-    Product(
+    Meal(
         name: "Grilled Fish and potatoes",
         imageName: "grilled_fish",
         price: "$450.00",
     ),
-    Product(
+    Meal(
         name: "Fish and Plantain",
         imageName: "fish_plantain",
         price: "$250.00",
     ),
-    Product(
+    Meal(
         name: "Fish and Chips",
         imageName: "fish-chips",
         price: "$100.00",
     ),
-    Product(
+    Meal(
         name: "Fish and Chips",
         imageName: "fish-chips",
         price: "$100.00",
     ),
-    Product(
+    Meal(
         name: "Fish and Plantain",
         imageName: "fish_plantain",
         price: "$250.00",
     ),
-    Product(
+    Meal(
         name: "Fish and Chips",
         imageName: "fish-chips",
         price: "$100.00",
@@ -69,7 +69,7 @@ struct MealsView: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing: 24) {
                 ForEach(products) { product in
-                    ExploreProdCard(product: product)
+                    MealCard(product: product)
                 }
             }
         }
@@ -86,14 +86,14 @@ struct SelectedDropDown: View {
         }label: {
             HStack(spacing: 12) {
                 AppText(title:selectedCategory, fontSize: 12, textColor: .black, custom: "Roboto-Bold" )
-                    
+                
                 
                 Image(systemName: "chevron.down")
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(.black)
                     .frame(width: 14, height: 14)
-                    
+                
             }
             .padding(.horizontal, 16)
             .frame(height: 48)
@@ -105,16 +105,16 @@ struct SelectedDropDown: View {
     }
 }
 
-struct ExploreProdCard: View {
+struct MealCard: View {
     
-    let product: Product
+    let product: Meal
     var body: some View {
         HStack(alignment: .top, spacing: 14){
             Image(product.imageName)
                 .resizable()
                 .frame(width: 166, height: 129)
                 .scaledToFit()
-                
+            
             
             VStack(alignment: .leading){
                 
@@ -123,7 +123,7 @@ struct ExploreProdCard: View {
                         AppText(title: product.name, fontSize: 18, textColor: .black,
                                 textAlignment: .leading, custom: "Roboto-Medium", )
                         .frame(maxWidth: .infinity, alignment: .leading)
-                            
+                        
                         
                         HStack(spacing: 5){
                             //                            icon
